@@ -43,7 +43,7 @@ export function Site() {
     const style = getComputedStyle(document.body);
     const display = style.getPropertyValue("--font-dela");
     const text = style.getPropertyValue("--font-anybody");
-    Promise.all([document.fonts.load(`20px ${display}`), document.fonts.load(`600 20px ${text}`)]).then(() => {
+    Promise.allSettled([document.fonts.load(`20px ${display}`), document.fonts.load(`600 20px ${text}`)]).then(() => {
       if (document.createElement("canvas").getContext("webgl2")) setFonts({ display, text });
       else setStillOnly(true);
     });
